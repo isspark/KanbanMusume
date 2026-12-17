@@ -1,0 +1,41 @@
+{
+  "name": "raiden-desktop-pet",
+  "version": "0.7.0",
+  "private": true,
+  "description": "A transparent Windows desktop pet powered by an MMD PMX model.",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "koffi": "^2.15.1",
+    "three": "^0.152.2"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0",
+    "vite": "^7.0.0"
+  },
+  "build": {
+    "directories": {
+      "output": "release"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "appId": "com.desktoppet.raiden",
+    "productName": "雷电将军桌面看板娘",
+    "files": [
+      "main.cjs",
+      "desktop.cjs",
+      "preload.cjs",
+      "package.json",
+      "renderer/**/*"
+    ],
+    "asarUnpack": ["node_modules/koffi/build/**/*"],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

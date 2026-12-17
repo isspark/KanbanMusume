@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+body { font-family: "Microsoft YaHei", sans-serif; user-select: none; }
+#scene { display: block; width: 100%; height: 100%; cursor: grab; }
+#scene:active { cursor: grabbing; }
+#caption { position: fixed; bottom: 8%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 90%; padding: 10px 18px; font-size: 15px; line-height: 1.6; color: #fff; background: #251d40ef; border: 1px solid #cdb5ff; border-radius: 16px; pointer-events: none; box-shadow: 0 3px 12px #14093040; }
+#status { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 18px; color: white; background: #3c3158dd; font-size: 13px; pointer-events: none; }
+#status.error { background: #8e2635ee; pointer-events: auto; }
+#controls { display:grid;grid-template-columns:repeat(4,1fr);gap:3px; }
+#controls #sizing {grid-column:1/-1;justify-content:center;flex-direction:row}
+#controls #sizing button{flex:1}
+#controls #pass {font-size:11px;white-space:nowrap}
+#spark,#shadow{position:fixed;inset:0;pointer-events:none}
+#scene{position:relative}
+#shadow{inset:91% 32% 3%;background:radial-gradient(ellipse,#21123364,transparent 69%)}
+#sizing { display: flex; gap: 2px; }
+#scale { min-width: 54px; font-variant-numeric: tabular-nums; }
+@media (max-width: 460px) {
+  button { font-size: 12px; padding: 5px 6px; }
+  #sizing { flex-direction: column-reverse; align-items: stretch; }
+  #scale { min-width: 44px; }
+}
+button { border: 0; border-radius: 8px; padding: 7px 10px; color: white; background: #392f51dd; cursor: pointer; }
+button:hover { background: #66528ddd; }
+#motions { padding: 0; width: min(260px, 94vw); max-height: 96vh; border: 1px solid #bfa8f6; border-radius: 15px; background: #241e39f7; color: white; }
+#motions::backdrop { background: transparent; }
+#motions section { padding: 10px; display: grid; gap: 8px; }
+#motions header { display: flex; justify-content: space-between; align-items: center; padding-left: 5px; }
+#motions label { display: flex; align-items: center; font-size: 13px; gap: 4px; accent-color: #ab86f7; }
+.poses, .clips, .playback { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#motions small {color:#d1c2ff}
+#motions .playback {position:sticky; bottom:0; background:#241e39}
+.playback button { background: #594482; }
+#caption.above { bottom: 39%; }
+.poses button[aria-pressed=true] { background:#7558ab; box-shadow:inset 0 0 0 1px #dac4ff; }
+#motions button { padding:6px 3px; }
+#motions .playback { padding:4px 0; }
+@media (max-height: 500px) {
+  #motions section { gap:4px; padding:7px; }
+  #motions button { padding:4px 2px; }
+}
